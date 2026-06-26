@@ -10,7 +10,7 @@ class ProcessorEnv(gym.Env):
         self.action_space = spaces.Discrete(3)
         
         #State: [Temperature, Load, Frequency]
-        self.state = spaces.Box(
+        self.observation_space = spaces.Box(
             low=np.array([0, 0, 1.0]), 
             high=np.array([120, 100, 4.0]), 
             dtype=np.float32
