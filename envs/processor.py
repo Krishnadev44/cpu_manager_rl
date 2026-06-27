@@ -16,6 +16,10 @@ class ProcessorEnv(gym.Env):
             dtype=np.float32
         )
         
+        self.max_steps = 200
+        self.current_step = 0
+
+
         self.reset()
 
     def reset(self, seed=None, options=None):
@@ -23,9 +27,12 @@ class ProcessorEnv(gym.Env):
         self.temp = 30.0
         self.load = 50
         self.freq = 2.0
+        self.current_step = 0
         return np.array([self.temp, self.load, self.freq], dtype=np.float32), {}
 
     def step(self, action):
+
+        self.current_step += 1
 
         if(action == 0): #decreasing the frequency
         	self.freq = max(1.0, self.freq - 0.5)
@@ -46,6 +53,7 @@ class ProcessorEnv(gym.Env):
 
         reward = 0.0
         terminated = False
+        truncated = False
 
         reward -= self.load*0.1
 
@@ -57,10 +65,12 @@ class ProcessorEnv(gym.Env):
         	terminated = True
 
         if(self.load == 100):
-        	reward -= 20
+            reward -= 20
+            truncated = True
 
         observation = np.array([self.temp, self.load, self.freq], dtype = np.float32)
-        truncated = False
+        if(self.current_step >= self.max_steps):
+            truncated = True
         info = {}
 
 
