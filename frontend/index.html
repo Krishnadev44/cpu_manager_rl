@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CPU Scheduler Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Systems Dashboard</h1>
+            <p>Live Monitoring: 4-Core big.LITTLE Architecture</p>
+            
+            <div class="controls">
+                <button id="runBtn" onclick="runSimulation(0)">Run Standard Load</button>
+                
+                <div class="chaos-box">
+                    <label>Inject Workload Spike: <span id="spikeValue">200</span> Tasks</label>
+                    <input type="range" id="spikeSlider" min="20" max="400" value="200">
+                    <button id="chaosBtn" onclick="injectChaos()">Inject Chaos!</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="chart-wrapper">
+            <div class="chart-container">
+                <canvas id="tempChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="loadChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="freqChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
